@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>JSON Formatter, CSV Converter &amp; Schema Extractor | DevAgentTools</title>
+  <meta name="description" content="100% browser-side JSON pretty printer, CSV exporter, and automatic JSON Schema generator for MCP tools.">
+  <link rel="canonical" href="https://lzq-0529.github.io/devagenttools/tools/json-schema-and-csv-converter/">
+  <link rel="stylesheet" href="/devagenttools/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "JSON Formatter, CSV Converter & Schema Extractor", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header>
+    <a href="/devagenttools/"><strong>DevAgentTools</strong></a>
+    <nav><a href="/devagenttools/#tools">Free Tools</a> · <a href="/devagenttools/#guides">2026 Comparisons</a></nav>
+  </header>
+  <main><span class="badge">Data &amp; APIs</span><h1>JSON Formatter, CSV Converter &amp; Schema Extractor</h1><p>100% browser-side JSON pretty printer, CSV exporter, and automatic JSON Schema generator for MCP tools.</p>
+<div class="tool-box">
+  <label>Input JSON Array or Object:<textarea id="src" rows="6">[{"id":"fr:1","agency":"FDA","severity":"HIGH"},{"id":"fr:2","agency":"SEC","severity":"MEDIUM"}]</textarea></label>
+  <button onclick="fmtJ()">Pretty Format</button>
+  <button onclick="toCsv()">Convert to CSV</button>
+  <button onclick="toSchema()">Extract JSON Schema</button>
+  <pre id="out" class="result"></pre>
+</div>
+<script>
+function fmtJ(){try{document.getElementById('out').textContent=JSON.stringify(JSON.parse(document.getElementById('src').value),null,2);}catch(e){document.getElementById('out').textContent='Invalid JSON: '+e.message;}}
+function toCsv(){try{const d=JSON.parse(document.getElementById('src').value);const arr=Array.isArray(d)?d:[d];const keys=[...new Set(arr.flatMap(o=>Object.keys(o||{})))];const esc=v=>`"${String(v??'').replace(/"/g,'""')}"`;document.getElementById('out').textContent=[keys.join(','),...arr.map(r=>keys.map(k=>esc(r[k])).join(','))].join('\n');}catch(e){document.getElementById('out').textContent='Error: '+e.message;}}
+function toSchema(){try{const d=JSON.parse(document.getElementById('src').value);const sample=Array.isArray(d)?d[0]:d;const props={};for(const [k,v] of Object.entries(sample||{})){props[k]={type:Array.isArray(v)?'array':v===null?'null':typeof v};}document.getElementById('out').textContent=JSON.stringify({type:'object',properties:props,required:Object.keys(props)},null,2);}catch(e){document.getElementById('out').textContent='Error: '+e.message;}}
+fmtJ();
+</script>
+<section class="cta-box">
+  <div>
+    <strong>Recommended Infrastructure: Supabase Serverless Postgres</strong>
+    <p style="margin:4px 0 0;color:#cbd5e1;font-size:14px;">Built for production AI workflows and automated data pipelines.</p>
+  </div>
+  <a class="cta-btn" href="https://supabase.com/" rel="sponsored noopener noreferrer" target="_blank">Launch Free Postgres DB →</a>
+</section></main>
+  <footer>
+    <p>DevAgentTools — 100% browser-side tools. Disclosure: some partner links may earn a commission at no extra cost to you.</p>
+  </footer>
+</body>
+</html>

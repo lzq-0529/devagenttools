@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>AI API Token &amp; Cost Calculator (2026 Models) | DevAgentTools</title>
+  <meta name="description" content="Compare monthly LLM API costs across Gemini 4, Claude, GPT, and Grok with prompt caching discounts.">
+  <link rel="canonical" href="https://lzq-0529.github.io/devagenttools/tools/ai-api-cost-calculator/">
+  <link rel="stylesheet" href="/devagenttools/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AI API Token & Cost Calculator (2026 Models)", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header>
+    <a href="/devagenttools/"><strong>DevAgentTools</strong></a>
+    <nav><a href="/devagenttools/#tools">Free Tools</a> · <a href="/devagenttools/#guides">2026 Comparisons</a></nav>
+  </header>
+  <main><span class="badge">AI &amp; Agents</span><h1>AI API Token &amp; Cost Calculator (2026 Models)</h1><p>Compare monthly LLM API costs across Gemini 4, Claude, GPT, and Grok with prompt caching discounts.</p>
+<div class="tool-box">
+  <label>Monthly Input Tokens (millions): <input id="inTok" type="number" value="10" step="1" min="0"></label>
+  <label>Monthly Output Tokens (millions): <input id="outTok" type="number" value="2" step="0.5" min="0"></label>
+  <label>Prompt Cache Hit Ratio (%): <input id="cachePct" type="number" value="50" min="0" max="95"></label>
+  <button onclick="calcAI()">Calculate Monthly Cost</button>
+  <pre id="out" class="result"></pre>
+</div>
+<script>
+function calcAI(){
+  const inp=+document.getElementById('inTok').value||0;
+  const out=+document.getElementById('outTok').value||0;
+  const cache=(+document.getElementById('cachePct').value||0)/100;
+  const models=[
+    {name:'Gemini 3.5 Flash-Lite (Ultra budget)', i:0.10, o:0.40, cd:0.25},
+    {name:'Gemini 4 Hydrogen (Balanced)', i:0.60, o:2.40, cd:0.25},
+    {name:'Frontier Reasoning Tier (Carbon / Opus)', i:5.00, o:25.00, cd:0.10},
+  ];
+  const lines=models.map(m=>{
+    const effIn=inp*(1-cache)*m.i + inp*cache*(m.i*m.cd);
+    const total=effIn + out*m.o;
+    return `${m.name.padEnd(42)} => $${total.toFixed(2)} / month`;
+  });
+  document.getElementById('out').textContent=lines.join('\n');
+}
+calcAI();
+</script>
+<section class="cta-box">
+  <div>
+    <strong>Recommended Infrastructure: Cloud VPS for 24/7 AI Agents</strong>
+    <p style="margin:4px 0 0;color:#cbd5e1;font-size:14px;">Built for production AI workflows and automated data pipelines.</p>
+  </div>
+  <a class="cta-btn" href="https://www.digitalocean.com/" rel="sponsored noopener noreferrer" target="_blank">Launch Cloud VPS ($200 Trial) →</a>
+</section></main>
+  <footer>
+    <p>DevAgentTools — 100% browser-side tools. Disclosure: some partner links may earn a commission at no extra cost to you.</p>
+  </footer>
+</body>
+</html>

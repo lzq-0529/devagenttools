@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Offline JWT Decoder &amp; Expiration Inspector | DevAgentTools</title>
+  <meta name="description" content="Decode JWT headers and payloads locally in your browser without sending secrets to any server.">
+  <link rel="canonical" href="https://lzq-0529.github.io/devagenttools/tools/jwt-decoder-inspector/">
+  <link rel="stylesheet" href="/devagenttools/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Offline JWT Decoder & Expiration Inspector", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header>
+    <a href="/devagenttools/"><strong>DevAgentTools</strong></a>
+    <nav><a href="/devagenttools/#tools">Free Tools</a> · <a href="/devagenttools/#guides">2026 Comparisons</a></nav>
+  </header>
+  <main><span class="badge">Security</span><h1>Offline JWT Decoder &amp; Expiration Inspector</h1><p>Decode JWT headers and payloads locally in your browser without sending secrets to any server.</p>
+<div class="tool-box">
+  <label>Paste JWT (stays 100% in your browser):<textarea id="jwt" rows="3">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkRldkFnZW50IiwiZXhwIjoxODkzNDU2MDAwfQ.signature</textarea></label>
+  <button onclick="decJwt()">Decode Locally</button>
+  <pre id="out" class="result"></pre>
+</div>
+<script>
+function decJwt(){
+  try{
+    const parts=document.getElementById('jwt').value.trim().split('.');
+    if(parts.length<2) throw new Error('Expected header.payload.signature');
+    const dec=s=>JSON.parse(atob(s.replace(/-/g,'+').replace(/_/g,'/')));
+    const header=dec(parts[0]), payload=dec(parts[1]);
+    const exp=payload.exp?new Date(payload.exp*1000).toISOString():'none';
+    document.getElementById('out').textContent=JSON.stringify({header,payload,expiresAtUTC:exp},null,2);
+  }catch(e){document.getElementById('out').textContent='Invalid JWT: '+e.message;}
+}
+decJwt();
+</script>
+<section class="cta-box">
+  <div>
+    <strong>Recommended Infrastructure: Cloudflare Workers &amp; Pages</strong>
+    <p style="margin:4px 0 0;color:#cbd5e1;font-size:14px;">Built for production AI workflows and automated data pipelines.</p>
+  </div>
+  <a class="cta-btn" href="https://www.cloudflare.com/" rel="sponsored noopener noreferrer" target="_blank">Deploy Free on Cloudflare →</a>
+</section></main>
+  <footer>
+    <p>DevAgentTools — 100% browser-side tools. Disclosure: some partner links may earn a commission at no extra cost to you.</p>
+  </footer>
+</body>
+</html>

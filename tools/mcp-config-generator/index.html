@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>MCP Server Config JSON Generator | DevAgentTools</title>
+  <meta name="description" content="Generate clean, copy-ready MCP server configuration JSON for Claude Desktop, Cursor, Hermes, and OpenClaw.">
+  <link rel="canonical" href="https://lzq-0529.github.io/devagenttools/tools/mcp-config-generator/">
+  <link rel="stylesheet" href="/devagenttools/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "MCP Server Config JSON Generator", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header>
+    <a href="/devagenttools/"><strong>DevAgentTools</strong></a>
+    <nav><a href="/devagenttools/#tools">Free Tools</a> · <a href="/devagenttools/#guides">2026 Comparisons</a></nav>
+  </header>
+  <main><span class="badge">AI &amp; Agents</span><h1>MCP Server Config JSON Generator</h1><p>Generate clean, copy-ready MCP server configuration JSON for Claude Desktop, Cursor, Hermes, and OpenClaw.</p>
+<div class="tool-box">
+  <label>Server Name: <input id="srv" value="apify-regulatory-pulse"></label>
+  <label>Command: <input id="cmd" value="npx"></label>
+  <label>Arguments (comma separated): <input id="args" value="-y,@apify/actors-mcp-server,--actors,laudable_saddlebag/regulatory-compliance-pulse-mcp"></label>
+  <label>Env Var Name (optional): <input id="ek" value="APIFY_TOKEN"></label>
+  <button onclick="genMcp()">Generate MCP JSON</button>
+  <pre id="out" class="result"></pre>
+</div>
+<script>
+function genMcp(){
+  const srv=document.getElementById('srv').value.trim()||'my-mcp';
+  const cmd=document.getElementById('cmd').value.trim()||'npx';
+  const args=document.getElementById('args').value.split(',').map(s=>s.trim()).filter(Boolean);
+  const ek=document.getElementById('ek').value.trim();
+  const cfg={mcpServers:{[srv]:{command:cmd,args}}};
+  if(ek) cfg.mcpServers[srv].env={[ek]:'YOUR_TOKEN_HERE'};
+  document.getElementById('out').textContent=JSON.stringify(cfg,null,2);
+}
+genMcp();
+</script>
+<section class="cta-box">
+  <div>
+    <strong>Recommended Infrastructure: Apify Store &amp; MCP Platform</strong>
+    <p style="margin:4px 0 0;color:#cbd5e1;font-size:14px;">Built for production AI workflows and automated data pipelines.</p>
+  </div>
+  <a class="cta-btn" href="https://apify.com/laudable_saddlebag" rel="sponsored noopener noreferrer" target="_blank">Explore Our Live MCP Actors on Apify →</a>
+</section></main>
+  <footer>
+    <p>DevAgentTools — 100% browser-side tools. Disclosure: some partner links may earn a commission at no extra cost to you.</p>
+  </footer>
+</body>
+</html>

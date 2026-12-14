@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Live Regex Tester &amp; JSON String Escaper | DevAgentTools</title>
+  <meta name="description" content="Test regular expressions in real time with match counts and escape strings cleanly for JSON/YAML prompts.">
+  <link rel="canonical" href="https://lzq-0529.github.io/devagenttools/tools/regex-tester-and-escaper/">
+  <link rel="stylesheet" href="/devagenttools/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Live Regex Tester & JSON String Escaper", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header>
+    <a href="/devagenttools/"><strong>DevAgentTools</strong></a>
+    <nav><a href="/devagenttools/#tools">Free Tools</a> · <a href="/devagenttools/#guides">2026 Comparisons</a></nav>
+  </header>
+  <main><span class="badge">Developer</span><h1>Live Regex Tester &amp; JSON String Escaper</h1><p>Test regular expressions in real time with match counts and escape strings cleanly for JSON/YAML prompts.</p>
+<div class="tool-box">
+  <label>Pattern: <input id="pat" value="CVE-\d{4}-\d{4,7}"></label>
+  <label>Flags: <input id="flg" value="gi"></label>
+  <label>Test Text:<textarea id="txt" rows="4">Patched CVE-2026-136858 and CVE-2026-147577 on 2026-12-10.</textarea></label>
+  <button onclick="runRx()">Test Regex</button>
+  <pre id="out" class="result"></pre>
+</div>
+<script>
+function runRx(){
+  try{
+    const re=new RegExp(document.getElementById('pat').value,document.getElementById('flg').value);
+    const m=[...document.getElementById('txt').value.matchAll(re)].map(x=>x[0]);
+    document.getElementById('out').textContent=`Matches (${m.length}):\n`+JSON.stringify(m,null,2);
+  }catch(e){document.getElementById('out').textContent='Regex Error: '+e.message;}
+}
+runRx();
+</script>
+<section class="cta-box">
+  <div>
+    <strong>Recommended Infrastructure: Cloudflare Workers &amp; Pages</strong>
+    <p style="margin:4px 0 0;color:#cbd5e1;font-size:14px;">Built for production AI workflows and automated data pipelines.</p>
+  </div>
+  <a class="cta-btn" href="https://www.cloudflare.com/" rel="sponsored noopener noreferrer" target="_blank">Deploy Free on Cloudflare →</a>
+</section></main>
+  <footer>
+    <p>DevAgentTools — 100% browser-side tools. Disclosure: some partner links may earn a commission at no extra cost to you.</p>
+  </footer>
+</body>
+</html>

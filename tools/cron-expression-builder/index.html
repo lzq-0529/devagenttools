@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cron Expression Builder &amp; Human Explainer | DevAgentTools</title>
+  <meta name="description" content="Build and decode 5-field cron schedules for Linux, GitHub Actions, OpenClaw, and Hermes Agent.">
+  <link rel="canonical" href="https://lzq-0529.github.io/devagenttools/tools/cron-expression-builder/">
+  <link rel="stylesheet" href="/devagenttools/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Cron Expression Builder & Human Explainer", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header>
+    <a href="/devagenttools/"><strong>DevAgentTools</strong></a>
+    <nav><a href="/devagenttools/#tools">Free Tools</a> · <a href="/devagenttools/#guides">2026 Comparisons</a></nav>
+  </header>
+  <main><span class="badge">DevOps</span><h1>Cron Expression Builder &amp; Human Explainer</h1><p>Build and decode 5-field cron schedules for Linux, GitHub Actions, OpenClaw, and Hermes Agent.</p>
+<div class="tool-box">
+  <label>Cron Expression (5 fields): <input id="expr" value="0 2 * * *"></label>
+  <div class="presets">
+    <button type="button" onclick="setC('0 */6 * * *')">Every 6h</button>
+    <button type="button" onclick="setC('0 2 * * *')">Daily 02:00</button>
+    <button type="button" onclick="setC('0 9,21 * * *')">09:00 & 21:00</button>
+    <button type="button" onclick="setC('0 4 * * 1,4')">Mon & Thu 04:00</button>
+  </div>
+  <button onclick="explainC()">Explain Cron</button>
+  <pre id="out" class="result"></pre>
+</div>
+<script>
+function setC(v){document.getElementById('expr').value=v;explainC();}
+function explainC(){
+  const parts=document.getElementById('expr').value.trim().split(/\s+/);
+  if(parts.length!==5){document.getElementById('out').textContent='Error: standard cron requires exactly 5 fields (min hour dom mon dow).';return;}
+  const [m,h,dom,mon,dow]=parts;
+  document.getElementById('out').textContent=
+    `Minute:       ${m}\nHour:         ${h}\nDay of Month: ${dom}\nMonth:        ${mon}\nDay of Week:  ${dow}`;
+}
+explainC();
+</script>
+<section class="cta-box">
+  <div>
+    <strong>Recommended Infrastructure: Cloud VPS for 24/7 AI Agents</strong>
+    <p style="margin:4px 0 0;color:#cbd5e1;font-size:14px;">Built for production AI workflows and automated data pipelines.</p>
+  </div>
+  <a class="cta-btn" href="https://www.digitalocean.com/" rel="sponsored noopener noreferrer" target="_blank">Launch Cloud VPS ($200 Trial) →</a>
+</section></main>
+  <footer>
+    <p>DevAgentTools — 100% browser-side tools. Disclosure: some partner links may earn a commission at no extra cost to you.</p>
+  </footer>
+</body>
+</html>

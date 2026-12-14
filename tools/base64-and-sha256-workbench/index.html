@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Base64 Encoder/Decoder &amp; SHA-256 Hash Tool | DevAgentTools</title>
+  <meta name="description" content="Fast local Base64 encoding, URL encoding, and WebCrypto SHA-256 digest calculation.">
+  <link rel="canonical" href="https://lzq-0529.github.io/devagenttools/tools/base64-and-sha256-workbench/">
+  <link rel="stylesheet" href="/devagenttools/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Base64 Encoder/Decoder & SHA-256 Hash Tool", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header>
+    <a href="/devagenttools/"><strong>DevAgentTools</strong></a>
+    <nav><a href="/devagenttools/#tools">Free Tools</a> · <a href="/devagenttools/#guides">2026 Comparisons</a></nav>
+  </header>
+  <main><span class="badge">Security</span><h1>Base64 Encoder/Decoder &amp; SHA-256 Hash Tool</h1><p>Fast local Base64 encoding, URL encoding, and WebCrypto SHA-256 digest calculation.</p>
+<div class="tool-box">
+  <label>Input Text:<textarea id="inp" rows="3">hello-ai-agent</textarea></label>
+  <button onclick="b64e()">Base64 Encode</button>
+  <button onclick="b64d()">Base64 Decode</button>
+  <button onclick="sha256()">SHA-256 Digest</button>
+  <pre id="out" class="result"></pre>
+</div>
+<script>
+function b64e(){document.getElementById('out').textContent=btoa(unescape(encodeURIComponent(document.getElementById('inp').value)));}
+function b64d(){try{document.getElementById('out').textContent=decodeURIComponent(escape(atob(document.getElementById('inp').value.trim())));}catch(e){document.getElementById('out').textContent='Decode error: '+e.message;}}
+async function sha256(){
+  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('inp').value));
+  document.getElementById('out').textContent=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('');
+}
+b64e();
+</script>
+<section class="cta-box">
+  <div>
+    <strong>Recommended Infrastructure: Cloudflare Workers &amp; Pages</strong>
+    <p style="margin:4px 0 0;color:#cbd5e1;font-size:14px;">Built for production AI workflows and automated data pipelines.</p>
+  </div>
+  <a class="cta-btn" href="https://www.cloudflare.com/" rel="sponsored noopener noreferrer" target="_blank">Deploy Free on Cloudflare →</a>
+</section></main>
+  <footer>
+    <p>DevAgentTools — 100% browser-side tools. Disclosure: some partner links may earn a commission at no extra cost to you.</p>
+  </footer>
+</body>
+</html>
