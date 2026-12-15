@@ -10,9 +10,17 @@
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "JSON Formatter, CSV Converter & Schema Extractor", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
-  <header>
-    <a href="/devagenttools/"><strong>DevAgentTools</strong></a>
-    <nav><a href="/devagenttools/#tools">Free Tools</a> · <a href="/devagenttools/#guides">2026 Comparisons</a></nav>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/devagenttools/"><span class="brand-mark">D</span><span>DevAgentTools</span></a>
+      <nav class="nav-links">
+        <a href="/devagenttools/#tools">Utilities</a>
+        <a href="/devagenttools/#guides">2026 Benchmarks</a>
+        <a href="https://apify.com/laudable_saddlebag" target="_blank" rel="noopener">7 Live MCPs</a>
+        <a class="nav-pill" href="https://global.qingjiaolab.com" target="_blank" rel="noopener">QingJiao Redact →</a>
+        <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()">☀︎/☾</button>
+      </nav>
+    </div>
   </header>
   <main><span class="badge">Data &amp; APIs</span><h1>JSON Formatter, CSV Converter &amp; Schema Extractor</h1><p>100% browser-side JSON pretty printer, CSV exporter, and automatic JSON Schema generator for MCP tools.</p>
 <div class="tool-box">
@@ -36,7 +44,33 @@ fmtJ();
   <a class="cta-btn" href="https://supabase.com/" rel="sponsored noopener noreferrer" target="_blank">Launch Free Postgres DB →</a>
 </section></main>
   <footer>
-    <p>DevAgentTools — 100% browser-side tools. Disclosure: some partner links may earn a commission at no extra cost to you.</p>
+    <span><strong>DevAgentTools</strong> · 100% browser-side utilities by QingJiao Lab. Zero uploads, zero telemetry.</span>
+    <span><a href="https://global.qingjiaolab.com" target="_blank" rel="noopener">QingJiao Redact</a> · <a href="https://apify.com/laudable_saddlebag" target="_blank" rel="noopener">Apify MCP Store</a> · <a href="https://github.com/lzq-0529" target="_blank" rel="noopener">GitHub</a></span>
   </footer>
+  <script>
+  (function(){
+    const saved = localStorage.getItem('dat_theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+    window.toggleTheme = function(){
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('dat_theme', next);
+    };
+    const out = document.getElementById('out');
+    if (out && out.parentNode) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = 'Copy Output';
+      btn.onclick = function(){
+        navigator.clipboard.writeText(out.textContent || '').then(()=>{
+          btn.textContent = 'Copied ✓';
+          setTimeout(()=>{ btn.textContent = 'Copy Output'; }, 1400);
+        });
+      };
+      out.parentNode.insertBefore(btn, out);
+    }
+  })();
+  </script>
 </body>
 </html>
