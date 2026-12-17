@@ -207,8 +207,9 @@ button:hover { background: var(--btn-hover); }
   line-height: 1.6;
   margin: 0;
 }
-.ad-slot { margin: 18px 0; min-height: 4px; text-align: center; }
-.ad-slot.active { padding: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+.ad-slot { margin: 18px 0; text-align: center; }
+.ad-slot:empty { display: none; margin: 0; }
+.ad-slot.active { margin: 16px 0; }
 .cta-box {
   margin-top: 28px;
   background: var(--surface);
