@@ -1,5 +1,5 @@
 // Centralized Domain-Aware Adsterra Dual-Unit Loader (Clean 4:1 Native + 728x90 Banner, Zero Popunders)
-// + Unified Theme-Aware QingJiao Lab 9-Site Matrix Cross-Link Bar
+// + Unified Theme-Aware QingJiao Lab 10-Site Matrix Cross-Link Bar
 window.QINGJIAO_ADS = {
   "enabled": true,
   "domains": {
@@ -137,6 +137,21 @@ window.QINGJIAO_ADS = {
         "width": 728,
         "height": 90
       }
+    },
+    "wall.qingjiaolab.com": {
+      "websiteId": 6288478,
+      "format": "Native Banner (4:1) + Banner (728x90)",
+      "preferredSlot": "bottom",
+      "fallbackSlot": "bottom",
+      "scriptSrc": "https://bauval.org/21/c237983f3575074e7230bab3c4c1c43e",
+      "containerId": "container-c237983f3575074e7230bab3c4c1c43e",
+      "banner": {
+        "slot": "banner",
+        "key": "8413dfd424367ac2842ca885ab196a68",
+        "scriptSrc": "https://bauval.org/22/8413dfd424367ac2842ca885ab196a68",
+        "width": 728,
+        "height": 90
+      }
     }
   },
   "excludedDomains": [
@@ -163,11 +178,12 @@ window.QINGJIAO_ADS = {
     { host: 'img.qingjiaolab.com',   label: 'Image WASM', tag: 'AVIF·WebP' },
     { host: 'draw.qingjiaolab.com',  label: 'Excalidraw', tag: 'Diagrams' },
     { host: 'cyber.qingjiaolab.com', label: 'CyberChef', tag: '506 Ops' },
+    { host: 'wall.qingjiaolab.com',  label: '4K & Live Walls', tag: 'CC0·MP4' },
     { host: 'global.qingjiaolab.com',label: 'QingJiao Redact', tag: 'Ad-Free Flagship', flagship: true }
   ];
 
   function isLightTheme(){
-    if (host === 'calc.qingjiaolab.com' || host === 'time.qingjiaolab.com') return true;
+    if (host === 'calc.qingjiaolab.com' || host === 'time.qingjiaolab.com' || host === 'wall.qingjiaolab.com') return true;
     var dt = (document.documentElement.getAttribute('data-theme') || '').toLowerCase();
     if (dt === 'light') return true;
     if (dt === 'dark') return false;
@@ -246,7 +262,7 @@ window.QINGJIAO_ADS = {
       grid.appendChild(a);
     }
     nav.appendChild(grid);
-    var pageFooter = document.querySelector('footer.draw-footer, footer.footer, footer.site-footer, footer.foot, body > footer, main > footer');
+    var pageFooter = document.querySelector('footer.qj-wall-footer, footer.draw-footer, footer.footer, footer.site-footer, footer.foot, body > footer, main > footer');
     if (pageFooter && pageFooter.closest('.excalidraw')) pageFooter = null;
     var bottomSlot = document.querySelector('.ad-slot[data-slot="bottom"]');
     if (!pageFooter && !bottomSlot) return false;
