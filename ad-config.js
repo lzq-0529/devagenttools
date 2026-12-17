@@ -25,6 +25,30 @@ window.QINGJIAO_ADS = {
       "fallbackSlot": "top",
       "scriptSrc": "https://bauval.org/21/1075641e8ffe11647198bd8d5bf8ce9c",
       "containerId": "container-1075641e8ffe11647198bd8d5bf8ce9c"
+    },
+    "time.qingjiaolab.com": {
+      "websiteId": 6287163,
+      "format": "Native Banner (4:1)",
+      "preferredSlot": "bottom",
+      "fallbackSlot": "bottom",
+      "scriptSrc": "https://bauval.org/21/507d8458c78778d18c196bf34dbc428e",
+      "containerId": "container-507d8458c78778d18c196bf34dbc428e"
+    },
+    "calc.qingjiaolab.com": {
+      "websiteId": 6287165,
+      "format": "Native Banner (4:1)",
+      "preferredSlot": "bottom",
+      "fallbackSlot": "bottom",
+      "scriptSrc": "https://bauval.org/21/9ac4f9e99f4ce6651ed095f60aa3ef31",
+      "containerId": "container-9ac4f9e99f4ce6651ed095f60aa3ef31"
+    },
+    "text.qingjiaolab.com": {
+      "websiteId": 6287166,
+      "format": "Native Banner (4:1)",
+      "preferredSlot": "bottom",
+      "fallbackSlot": "bottom",
+      "scriptSrc": "https://bauval.org/21/97dee87f36f961f6dbfdc6cb39a4fb6a",
+      "containerId": "container-97dee87f36f961f6dbfdc6cb39a4fb6a"
     }
   },
   "excludedDomains": [
