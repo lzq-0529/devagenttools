@@ -1,30 +1,57 @@
-// Centralized Adsterra Slot Loader for QingJiao Traffic Matrix
-// Fill in your Adsterra Native Banner / Display Banner script URLs after approval.
-// Strictly clean Display & Native Banners only (NO popunders / intrusive redirects).
+// Centralized Domain-Aware Adsterra Native Banner Loader (Clean 4:1 Native Only — Zero Popunders)
 window.QINGJIAO_ADS = {
-  enabled: false,
-  slots: {
-    top: { scriptSrc: "", containerId: "" },
-    mid: { scriptSrc: "", containerId: "" },
-    bottom: { scriptSrc: "", containerId: "" }
-  }
-};
-(function initAds() {
-  if (!window.QINGJIAO_ADS || !window.QINGJIAO_ADS.enabled) return;
-  document.querySelectorAll(".ad-slot[data-slot]").forEach(function(el) {
-    var key = el.getAttribute("data-slot");
-    var cfg = window.QINGJIAO_ADS.slots[key];
-    if (!cfg || !cfg.scriptSrc) return;
-    el.classList.add("active");
-    if (cfg.containerId) {
-      var box = document.createElement("div");
-      box.id = cfg.containerId;
-      el.appendChild(box);
+  "enabled": true,
+  "domains": {
+    "radar.qingjiaolab.com": {
+      "websiteId": 6287062,
+      "format": "Native Banner (4:1)",
+      "preferredSlot": "mid",
+      "fallbackSlot": "bottom",
+      "scriptSrc": "https://bauval.org/21/92b7b595153c862315dc7211903b658d",
+      "containerId": "container-92b7b595153c862315dc7211903b658d"
+    },
+    "tools.qingjiaolab.com": {
+      "websiteId": 6287063,
+      "format": "Native Banner (4:1)",
+      "preferredSlot": "bottom",
+      "fallbackSlot": "bottom",
+      "scriptSrc": "https://bauval.org/21/71ef48086b651adedcc693380575e23c",
+      "containerId": "container-71ef48086b651adedcc693380575e23c"
+    },
+    "dev.qingjiaolab.com": {
+      "websiteId": 6287064,
+      "format": "Native Banner (4:1)",
+      "preferredSlot": "bottom",
+      "fallbackSlot": "top",
+      "scriptSrc": "https://bauval.org/21/1075641e8ffe11647198bd8d5bf8ce9c",
+      "containerId": "container-1075641e8ffe11647198bd8d5bf8ce9c"
     }
-    var s = document.createElement("script");
-    s.async = true;
-    s.setAttribute("data-cfasync", "false");
-    s.src = cfg.scriptSrc;
-    el.appendChild(s);
-  });
+  },
+  "excludedDomains": [
+    "global.qingjiaolab.com",
+    "qingjiaolab.com",
+    "www.qingjiaolab.com"
+  ]
+};
+(function initAds(){
+  var cfg = window.QINGJIAO_ADS;
+  if (!cfg || !cfg.enabled) return;
+  var host = (window.location.hostname || '').toLowerCase();
+  if ((cfg.excludedDomains || []).indexOf(host) !== -1) return;
+  var unit = (cfg.domains || {})[host];
+  if (!unit || !unit.scriptSrc || !unit.containerId) return;
+  var target = document.querySelector('.ad-slot[data-slot="' + (unit.preferredSlot || 'mid') + '"]')
+    || document.querySelector('.ad-slot[data-slot="' + (unit.fallbackSlot || 'bottom') + '"]')
+    || document.querySelector('.ad-slot');
+  if (!target || document.getElementById(unit.containerId)) return;
+  target.classList.add('active');
+  var box = document.createElement('div');
+  box.id = unit.containerId;
+  target.appendChild(box);
+  var s = document.createElement('script');
+  s.async = true;
+  s.setAttribute('fetchpriority', 'high');
+  s.setAttribute('data-cfasync', 'false');
+  s.src = unit.scriptSrc;
+  target.appendChild(s);
 })();
