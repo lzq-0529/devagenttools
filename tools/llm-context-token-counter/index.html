@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>LLM Prompt &amp; Context Window Token Estimator | DevAgentTools</title>
+  <meta name="description" content="Estimate BPE token counts, context window usage (128K/200K/1M), and RAG chunk splits locally in your browser.">
+  <link rel="canonical" href="https://dev.qingjiaolab.com/tools/llm-context-token-counter/">
+  <link rel="stylesheet" href="/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "LLM Prompt & Context Window Token Estimator", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/"><span class="brand-mark">D</span><span>DevAgentTools</span></a>
+      <nav class="nav-links">
+        <a href="/#tools">Utilities</a>
+        <a href="/#guides">2026 Benchmarks</a>
+        <a href="https://radar.qingjiaolab.com/" target="_blank" rel="noopener">Live Radars</a>
+        <a href="https://tools.qingjiaolab.com/" target="_blank" rel="noopener">70+ Free Tools</a>
+        <a href="https://apify.com/laudable_saddlebag" target="_blank" rel="noopener">7 Listed MCPs</a>
+        <a class="nav-pill" href="https://global.qingjiaolab.com" target="_blank" rel="noopener">QingJiao Redact →</a>
+        <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()">☀︎/☾</button>
+      </nav>
+    </div>
+  </header>
+  <main><div class="ad-slot" data-slot="top" style="margin:12px 0;text-align:center;"></div><span class="badge">AI &amp; Agents</span><h1>LLM Prompt &amp; Context Window Token Estimator</h1><p>Estimate BPE token counts, context window usage (128K/200K/1M), and RAG chunk splits locally in your browser.</p>
+<div class="tool-box">
+  <label>Paste Prompt, System Instructions, or RAG Context (100% local):<textarea id="ptxt" rows="7" oninput="countTok()">{"system":"You are an autonomous B2B compliance agent.","tools":["sec_8k_filings","cisa_kev_alerts","fda_recalls"],"instructions":"Summarize material risks in <= 500 tokens with exact citations."}</textarea></label>
+  <label>RAG Chunk Size (tokens): <input id="csize" type="number" value="2000" min="100" step="100" oninput="countTok()"></label>
+  <button onclick="countTok()">Estimate Tokens</button>
+  <pre id="out" class="result"></pre>
+</div>
+<script>
+function countTok(){
+  const s=document.getElementById('ptxt').value;
+  const csize=Math.max(100,+document.getElementById('csize').value||2000);
+  const chars=s.length;
+  const bytes=new TextEncoder().encode(s).length;
+  const lines=s?s.split(/\r?\n/).length:0;
+  const words=s.trim()?s.trim().split(/\s+/).length:0;
+  const cjk=(s.match(/[\u4e00-\u9fff\u3040-\u30ff\uac00-\ud7af]/g)||[]).length;
+  const asciiLen=chars-cjk;
+  const estTokens=Math.ceil((asciiLen/3.8)+(cjk*1.5));
+  const pct=cap=>((estTokens/cap)*100).toFixed(2)+'%';
+  const chunks=estTokens?Math.ceil(estTokens/csize):0;
+  document.getElementById('out').textContent=
+    `Estimated BPE Tokens: ~${estTokens.toLocaleString()}\n`+
+    `Characters / UTF-8:   ${chars.toLocaleString()} chars (${bytes.toLocaleString()} bytes)\n`+
+    `Words / Lines:        ${words.toLocaleString()} words / ${lines.toLocaleString()} lines\n`+
+    `RAG Chunks (${csize} tok): ${chunks}\n`+
+    `----------------------------------------\n`+
+    `128K Context (GPT-4o / o3):     ${pct(128000)}\n`+
+    `200K Context (Claude 4 / 3.7):  ${pct(200000)}\n`+
+    `1M   Context (Gemini 4 / 2.5):  ${pct(1000000)}`;
+}
+countTok();
+</script>
+<section class="cta-box">
+  <div>
+    <strong>Recommended Infrastructure: QingJiao Redact — Local-First AI Privacy Airlock</strong>
+    <p style="margin:4px 0 0;color:#cbd5e1;font-size:14px;">Built for production AI workflows and automated data pipelines.</p>
+  </div>
+  <a class="cta-btn" href="https://global.qingjiaolab.com" rel="sponsored noopener noreferrer" target="_blank">Protect Confidential Docs →</a>
+</section><div class="ad-slot" data-slot="bottom" style="margin:24px 0 8px;text-align:center;"></div></main>
+  <footer>
+    <span><strong>DevAgentTools</strong> · 100% browser-side utilities by QingJiao Lab. Zero uploads, zero telemetry.</span>
+    <span><a href="https://radar.qingjiaolab.com/" target="_blank" rel="noopener">Live Radars</a> · <a href="https://tools.qingjiaolab.com/" target="_blank" rel="noopener">70+ Omni-Tools</a> · <a href="https://global.qingjiaolab.com" target="_blank" rel="noopener">QingJiao Redact</a> · <a href="https://apify.com/laudable_saddlebag" target="_blank" rel="noopener">Apify MCP Store</a></span>
+  </footer>
+  <script src="/ad-config.js" defer></script>
+  <script>
+  (function(){
+    const saved = localStorage.getItem('dat_theme');
+    if (saved) document.documentElement.setAttribute('data-theme', saved);
+    window.toggleTheme = function(){
+      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem('dat_theme', next);
+    };
+    const out = document.getElementById('out');
+    if (out && out.parentNode) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'copy-btn';
+      btn.textContent = 'Copy Output';
+      btn.onclick = function(){
+        navigator.clipboard.writeText(out.textContent || '').then(()=>{
+          btn.textContent = 'Copied ✓';
+          setTimeout(()=>{ btn.textContent = 'Copy Output'; }, 1400);
+        });
+      };
+      out.parentNode.insertBefore(btn, out);
+    }
+  })();
+  </script>
+</body>
+</html>
