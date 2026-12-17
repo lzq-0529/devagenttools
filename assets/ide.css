@@ -543,6 +543,8 @@ button { font-family: inherit; }
 /* ==================== MAIN WORKSPACE COLUMN ==================== */
 .ide-main {
   min-width: 0;
+  max-width: 100%;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
   background: var(--bg-app);
@@ -682,21 +684,22 @@ button { font-family: inherit; }
 }
 
 .pane-toolbar {
-  height: 40px;
   min-height: 40px;
-  padding: 0 12px;
+  padding: 6px 12px;
   background: var(--bg-toolbar);
   border-bottom: 1px solid var(--border);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px 8px;
 }
 .pane-toolbar-left,
 .pane-toolbar-right {
   display: flex;
   align-items: center;
-  gap: 8px;
+  flex-wrap: wrap;
+  gap: 6px;
   min-width: 0;
 }
 
