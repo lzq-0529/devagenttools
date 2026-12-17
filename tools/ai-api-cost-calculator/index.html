@@ -1,94 +1,206 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>AI API Token &amp; Cost Calculator (2026 Models) | QingJiao Dev</title>
   <meta name="description" content="Compare monthly LLM API costs across Gemini 4, Claude, GPT, and Grok with prompt caching discounts.">
   <link rel="canonical" href="https://dev.qingjiaolab.com/tools/ai-api-cost-calculator/">
-  <link rel="stylesheet" href="/style.css">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AI API Token & Cost Calculator (2026 Models)", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script>(function(){var t=localStorage.getItem('qj_theme');document.documentElement.setAttribute('data-theme',t==='light'?'light':'dark');})();</script>
+  <link rel="stylesheet" href="/assets/ide.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "AI API Token & Cost Calculator (2026 Models)", "description": "Compare monthly LLM API costs across Gemini 4, Claude, GPT, and Grok with prompt caching discounts.", "applicationCategory": "DeveloperApplication", "operatingSystem": "Web", "url": "https://dev.qingjiaolab.com/tools/ai-api-cost-calculator/", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="/"><span class="brand-mark">Q</span><span>QingJiao</span><span class="brand-tag">Dev</span></a>
-      <nav class="nav-links">
-        <a href="/#tools">Utilities</a>
-        <a href="/#guides">Benchmarks</a>
-        <a href="https://radar.qingjiaolab.com/" target="_blank" rel="noopener">Radars</a>
+  <header class="ide-topbar">
+    <div class="topbar-left">
+      <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle tools menu">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+      </button>
+      <button type="button" class="icon-btn desktop-collapse-btn" id="sidebarCollapseBtn" title="Toggle Sidebar" aria-label="Toggle sidebar">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="9" y1="3" x2="9" y2="21"/></svg>
+      </button>
+      <a class="ide-brand" href="/">
+        <span class="brand-q">Q</span>
+        <span>QingJiao</span>
+        <span class="brand-sub">DEV</span>
+      </a>
+      <button type="button" class="cmdk-trigger" id="cmdkTrigger" aria-label="Quick Switch Tool">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span class="cmdk-text">Quick Switch Tool</span>
+        <span class="kbd">⌘K</span>
+      </button>
+    </div>
+
+    <nav class="topbar-center mode-switcher" aria-label="Workspace modes">
+      <a class="mode-tab active" href="/#workbench" data-scroll="workbench">IDE Workbench</a>
+      <a class="mode-tab" href="/#benchmarks" data-scroll="benchmarks">2026 Benchmarks</a>
+      <a class="mode-tab" href="/#ecosystem" data-scroll="ecosystem">MCP Ecosystem</a>
+    </nav>
+
+    <div class="topbar-right">
+      <div class="cross-links" aria-label="QingJiao network">
+        <a href="https://time.qingjiaolab.com/" target="_blank" rel="noopener">Time</a>
+        <a href="https://calc.qingjiaolab.com/" target="_blank" rel="noopener">Calc</a>
+        <a href="https://text.qingjiaolab.com/" target="_blank" rel="noopener">Text</a>
+        <a href="https://radar.qingjiaolab.com/" target="_blank" rel="noopener">Radar</a>
         <a href="https://tools.qingjiaolab.com/" target="_blank" rel="noopener">Tools</a>
-        <a href="https://apify.com/laudable_saddlebag" target="_blank" rel="noopener">MCP Store</a>
-        <a class="nav-pill" href="https://global.qingjiaolab.com" target="_blank" rel="noopener">QingJiao Redact ↗</a>
-        <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
-      </nav>
+      </div>
+      <a class="redact-cta" href="https://global.qingjiaolab.com" target="_blank" rel="noopener">QingJiao Redact ↗</a>
+      <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle Light or Dark IDE theme"></button>
     </div>
   </header>
-  <main><div class="ad-slot" data-slot="top"></div><a class="breadcrumb" href="/">← Back to QingJiao Dev</a><br><span class="badge">AI &amp; Agents</span><h1 class="page-title">AI API Token &amp; Cost Calculator (2026 Models)</h1><p class="page-desc">Compare monthly LLM API costs across Gemini 4, Claude, GPT, and Grok with prompt caching discounts.</p>
-<div class="tool-box">
-  <label>Monthly Input Tokens (millions): <input id="inTok" type="number" value="10" step="1" min="0"></label>
-  <label>Monthly Output Tokens (millions): <input id="outTok" type="number" value="2" step="0.5" min="0"></label>
-  <label>Prompt Cache Hit Ratio (%): <input id="cachePct" type="number" value="50" min="0" max="95"></label>
-  <button onclick="calcAI()">Calculate Monthly Cost</button>
-  <pre id="out" class="result"></pre>
-</div>
-<script>
-function calcAI(){
-  const inp=+document.getElementById('inTok').value||0;
-  const out=+document.getElementById('outTok').value||0;
-  const cache=(+document.getElementById('cachePct').value||0)/100;
-  const models=[
-    {name:'Gemini 3.5 Flash-Lite (Ultra budget)', i:0.10, o:0.40, cd:0.25},
-    {name:'Gemini 4 Hydrogen (Balanced)', i:0.60, o:2.40, cd:0.25},
-    {name:'Frontier Reasoning Tier (Carbon / Opus)', i:5.00, o:25.00, cd:0.10},
-  ];
-  const lines=models.map(m=>{
-    const effIn=inp*(1-cache)*m.i + inp*cache*(m.i*m.cd);
-    const total=effIn + out*m.o;
-    return `${m.name.padEnd(42)} => $${total.toFixed(2)} / month`;
-  });
-  document.getElementById('out').textContent=lines.join('\n');
-}
-calcAI();
-</script>
-<section class="cta-box">
-  <div>
-    <strong>Recommended Infrastructure: B2B AI Agent MCP Starter Kit (8-Pack Source)</strong>
-    <p style="margin:4px 0 0;color:var(--muted);font-size:13.5px;">Built for production AI workflows and automated data pipelines.</p>
-  </div>
-  <a class="cta-btn" href="https://www.creem.io/payment/prod_4lMmzYbHGPLGjV5q0ViDla" rel="sponsored noopener noreferrer" target="_blank">Buy 8-Pack Source Kit ($49) →</a>
-</section><div class="ad-slot" data-slot="bottom"></div></main>
-  <footer>
-    <div class="foot-inner">
-      <span>© 2026 QingJiao Lab · 100% browser-side developer utilities. Zero uploads, zero telemetry.</span>
-      <span><a href="https://radar.qingjiaolab.com/" target="_blank" rel="noopener">QingJiao Radar</a> · <a href="https://tools.qingjiaolab.com/" target="_blank" rel="noopener">QingJiao Tools</a> · <a href="https://global.qingjiaolab.com" target="_blank" rel="noopener">QingJiao Redact</a> · <a href="https://apify.com/laudable_saddlebag" target="_blank" rel="noopener">Apify MCP Store</a></span>
+
+  <div class="ide-shell" id="ideShell">
+    
+  <aside class="ide-sidebar" id="ideSidebar" aria-label="Developer tools navigation">
+    <div class="sidebar-search-wrap">
+      <svg class="sidebar-search-icon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      <input id="sidebarSearch" class="sidebar-search" type="search" placeholder="Filter utilities..." autocomplete="off">
+      <button type="button" id="sidebarSearchClear" class="sidebar-search-clear" aria-label="Clear filter">×</button>
     </div>
-  </footer>
+    <div class="sidebar-scroll">
+      <div class="sidebar-group"><div class="sidebar-group-title"><span>AI &amp; Agents</span><span class="sidebar-group-count">4</span></div><a class="sidebar-item sidebar-tool-link active" href="/tools/ai-api-cost-calculator/" data-slug="ai-api-cost-calculator" data-q="ai api cost calc ai api token &amp; cost calculator (2026 models) compare monthly llm api costs across gemini 4, claude, gpt, and grok with prompt caching discounts. ai &amp; agents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M20 9h3m-3 6h3M1 9h3m-3 6h3"/></svg><span class="sidebar-item-label">AI API Cost Calc</span><span class="sidebar-item-tag">2026</span></a><a class="sidebar-item sidebar-tool-link" href="/tools/mcp-config-generator/" data-slug="mcp-config-generator" data-q="mcp config builder mcp server config json generator generate clean, copy-ready mcp server configuration json for claude desktop, cursor, hermes, and openclaw. ai &amp; agents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg><span class="sidebar-item-label">MCP Config Builder</span><span class="sidebar-item-tag">JSON</span></a><a class="sidebar-item sidebar-tool-link" href="/tools/apify-ppe-profit-calculator/" data-slug="apify-ppe-profit-calculator" data-q="apify ppe profit apify pay-per-event (ppe) profit margin calculator calculate developer net revenue (80% split minus platform compute &amp; proxy cost) for apify store actors. ai &amp; agents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7" rx="1"/><rect x="12" y="6" width="3" height="11" rx="1"/><rect x="17" y="13" width="3" height="4" rx="1"/></svg><span class="sidebar-item-label">Apify PPE Profit</span><span class="sidebar-item-tag">80%</span></a><a class="sidebar-item sidebar-tool-link" href="/tools/llm-context-token-counter/" data-slug="llm-context-token-counter" data-q="llm token counter llm prompt &amp; context window token estimator estimate bpe token counts, context window usage (128k/200k/1m), and rag chunk splits locally in your browser. ai &amp; agents"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg><span class="sidebar-item-label">LLM Token Counter</span><span class="sidebar-item-tag">BPE</span></a></div><div class="sidebar-group"><div class="sidebar-group-title"><span>Data &amp; Formats</span><span class="sidebar-group-count">2</span></div><a class="sidebar-item sidebar-tool-link" href="/tools/json-schema-and-csv-converter/" data-slug="json-schema-and-csv-converter" data-q="json · csv · schema json formatter, csv converter &amp; schema extractor 100% browser-side json pretty printer, csv exporter, and automatic json schema generator for mcp tools. data &amp; formats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg><span class="sidebar-item-label">JSON · CSV · Schema</span><span class="sidebar-item-tag">FMT</span></a><a class="sidebar-item sidebar-tool-link" href="/tools/regex-tester-and-escaper/" data-slug="regex-tester-and-escaper" data-q="regex tester live regex tester &amp; json string escaper test regular expressions in real time with match counts and escape strings cleanly for json/yaml prompts. data &amp; formats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3v10"/><path d="m12.67 5.5 8.66 5"/><path d="m12.67 10.5 8.66-5"/><path d="M9 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2z"/></svg><span class="sidebar-item-label">Regex Tester</span><span class="sidebar-item-tag">/gi</span></a></div><div class="sidebar-group"><div class="sidebar-group-title"><span>Security &amp; Crypto</span><span class="sidebar-group-count">2</span></div><a class="sidebar-item sidebar-tool-link" href="/tools/jwt-decoder-inspector/" data-slug="jwt-decoder-inspector" data-q="jwt decoder offline jwt decoder &amp; expiration inspector decode jwt headers and payloads locally in your browser without sending secrets to any server. security &amp; crypto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg><span class="sidebar-item-label">JWT Decoder</span><span class="sidebar-item-tag">AUTH</span></a><a class="sidebar-item sidebar-tool-link" href="/tools/base64-and-sha256-workbench/" data-slug="base64-and-sha256-workbench" data-q="base64 &amp; sha hash base64 encoder/decoder &amp; sha-256 hash tool fast local base64 encoding, url encoding, and webcrypto sha-256 digest calculation. security &amp; crypto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span class="sidebar-item-label">Base64 &amp; SHA Hash</span><span class="sidebar-item-tag">256</span></a></div><div class="sidebar-group"><div class="sidebar-group-title"><span>DevOps</span><span class="sidebar-group-count">1</span></div><a class="sidebar-item sidebar-tool-link" href="/tools/cron-expression-builder/" data-slug="cron-expression-builder" data-q="cron schedule cron expression builder &amp; human explainer build and decode 5-field cron schedules for linux, github actions, openclaw, and hermes agent. devops"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15 15"/></svg><span class="sidebar-item-label">Cron Schedule</span><span class="sidebar-item-tag">UTC</span></a></div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-group">
+        <div class="sidebar-group-title"><span>2026 Benchmarks</span><span class="sidebar-group-count">5</span></div>
+        <a class="sidebar-item" href="/compare/best-mcp-scraping-platforms-2026/" data-q="best mcp web scraping &amp; data api platforms in 2026 (compared) side-by-side comparison of apify mcp, firecrawl, bright data, and custom fastapi x402 endpoints for ai agents. benchmark 2026"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg><span class="sidebar-item-label">MCP Scraping Platforms</span></a><a class="sidebar-item" href="/compare/hermes-agent-vs-openclaw-2026/" data-q="hermes agent vs openclaw for 24/7 autonomous workflows (2026) honest technical breakdown of hermes agent and openclaw covering memory loops, token usage, cron monitors, and vps footprint. benchmark 2026"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg><span class="sidebar-item-label">Hermes vs OpenClaw</span></a><a class="sidebar-item" href="/compare/best-low-cost-vps-for-ai-agents-2026/" data-q="best low-cost vps &amp; serverless hosting for 24/7 ai agents (2026) compare $5 linux vps providers, cloudflare workers, and cloud run for always-on autonomous agent daemons. benchmark 2026"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg><span class="sidebar-item-label">Low-Cost AI Agent VPS</span></a><a class="sidebar-item" href="/compare/best-free-public-apis-for-b2b-ai-agents/" data-q="top official free public apis for high-margin b2b ai agents zero-proxy, legally clean government and open scientific apis ideal for building profitable mcp data services. benchmark 2026"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg><span class="sidebar-item-label">Free B2B Public APIs</span></a><a class="sidebar-item" href="/compare/best-cloud-gpu-providers-for-lora-and-inference-2026/" data-q="best cloud gpu providers for lora training &amp; ai inference (2026) verified december 2026 gpu pricing comparison across google colab pro, runpod, modal, and aws ec2 for flux lora training and llm inference. benchmark 2026"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 4 4 5-6"/></svg><span class="sidebar-item-label">Cloud GPU Pricing 2026</span></a>
+      </div>
+    </div>
+    <div class="sidebar-mobile-links">
+      <a href="https://time.qingjiaolab.com/" target="_blank" rel="noopener">Time</a>
+      <a href="https://calc.qingjiaolab.com/" target="_blank" rel="noopener">Calc</a>
+      <a href="https://text.qingjiaolab.com/" target="_blank" rel="noopener">Text</a>
+      <a href="https://radar.qingjiaolab.com/" target="_blank" rel="noopener">Radar</a>
+      <a href="https://tools.qingjiaolab.com/" target="_blank" rel="noopener">Tools</a>
+      <a href="https://global.qingjiaolab.com" target="_blank" rel="noopener">Redact ↗</a>
+    </div>
+    <div class="sidebar-footer">
+      <span class="sidebar-status"><span class="pulse-dot"></span>Local WebCrypto</span>
+      <span>v2026.12</span>
+    </div>
+  </aside>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+    <main class="ide-main">
+      
+  <section class="workbench-stage" id="workbench">
+    <div class="tool-header">
+      <div class="tool-header-left">
+        <div class="tool-icon-badge" id="toolIconBadge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3m6-3v3M9 20v3m6-3v3M20 9h3m-3 6h3M1 9h3m-3 6h3"/></svg></div>
+        <div class="tool-title-wrap">
+          <h1 class="tool-title" id="toolTitle">AI API Token &amp; Cost Calculator (2026 Models)</h1>
+          <p class="tool-subtitle" id="toolSubtitle">Compare monthly LLM API costs across Gemini 4, Claude, GPT, and Grok with prompt caching discounts.</p>
+        </div>
+      </div>
+      <div class="tool-header-right">
+        <span class="local-pill"><span class="pulse-dot"></span>100% Local · Zero Telemetry</span>
+        <div class="preset-strip" id="presetStrip"></div>
+      </div>
+    </div>
+
+    <div class="split-pane">
+      <div class="ide-pane ide-pane-input">
+        <div class="pane-toolbar">
+          <div class="pane-toolbar-left">
+            <span class="pane-label"><span class="pane-label-dot"></span>INPUT</span>
+            <span class="pane-meta" id="inputMeta">Ready</span>
+          </div>
+          <div class="pane-toolbar-right">
+            <button type="button" class="tb-btn" id="sampleInBtn" title="Load sample">Sample</button>
+            <button type="button" class="tb-btn" id="clearInBtn" title="Clear input">Clear</button>
+          </div>
+        </div>
+        <div class="pane-body" id="inputPaneBody">
+          <noscript><div class="visual-output"><div class="status-banner warn">Enable JavaScript to run the live client-side IDE workbench.</div></div></noscript>
+        </div>
+      </div>
+
+      <div class="ide-pane ide-pane-output">
+        <div class="pane-toolbar">
+          <div class="pane-toolbar-left">
+            <span class="pane-label"><span class="pane-label-dot out"></span>OUTPUT</span>
+            <div class="pane-tabs" id="outputTabs"></div>
+            <span class="exec-badge" id="execBadge">0.2 ms · local</span>
+          </div>
+          <div class="pane-toolbar-right">
+            <button type="button" class="tb-btn primary" id="copyOutBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span>Copy</span>
+            </button>
+            <button type="button" class="tb-btn" id="downloadOutBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Download</span>
+            </button>
+          </div>
+        </div>
+        <div class="pane-body" id="outputPaneBody"></div>
+      </div>
+    </div>
+
+    <div class="infra-strip" id="infraStrip"><div class="infra-left"><span class="infra-tag">Production Stack</span><span><strong>B2B AI Agent MCP Starter Kit (8-Pack Source)</strong> — Built for AI agent pipelines &amp; local-first teams.</span></div><a class="infra-link" href="https://www.creem.io/payment/prod_4lMmzYbHGPLGjV5q0ViDla" target="_blank" rel="sponsored noopener noreferrer">Buy 8-Pack Source Kit ($49) →</a></div>
+  </section>
+  
+  <section class="showcase-container" id="benchmarks">
+    <div class="section-header">
+      <div>
+        <div class="section-eyebrow">BENCHMARKS // 2026</div>
+        <h2 class="section-title">AI Infrastructure &amp; MCP Platform Comparisons</h2>
+      </div>
+      <span class="section-meta">5 verified matrices · sortable</span>
+    </div>
+    <div class="bento-grid">
+      <a class="bento-card" href="/compare/best-mcp-scraping-platforms-2026/"><div><span class="bento-badge"><span class="bento-dot"></span>2026 Benchmark</span><h3>Best MCP Web Scraping &amp; Data API Platforms in 2026 (Compared)</h3><p>Side-by-side comparison of Apify MCP, Firecrawl, Bright Data, and custom FastAPI x402 endpoints for AI agents.</p><div class="pill-row"><span class="mini-pill">Apify Store</span><span class="mini-pill">Firecrawl</span><span class="mini-pill">Custom x402 + FastAPI</span></div></div><div class="bento-foot"><span>3 platforms · 2 FAQs</span><span>Open Matrix →</span></div></a><a class="bento-card" href="/compare/hermes-agent-vs-openclaw-2026/"><div><span class="bento-badge"><span class="bento-dot"></span>2026 Benchmark</span><h3>Hermes Agent vs OpenClaw for 24/7 Autonomous Workflows (2026)</h3><p>Honest technical breakdown of Hermes Agent and OpenClaw covering memory loops, token usage, cron monitors, and VPS footprint.</p><div class="pill-row"><span class="mini-pill">Hermes Agent</span><span class="mini-pill">OpenClaw</span></div></div><div class="bento-foot"><span>2 platforms · 1 FAQs</span><span>Open Matrix →</span></div></a><a class="bento-card" href="/compare/best-low-cost-vps-for-ai-agents-2026/"><div><span class="bento-badge"><span class="bento-dot"></span>2026 Benchmark</span><h3>Best Low-Cost VPS &amp; Serverless Hosting for 24/7 AI Agents (2026)</h3><p>Compare $5 Linux VPS providers, Cloudflare Workers, and Cloud Run for always-on autonomous agent daemons.</p><div class="pill-row"><span class="mini-pill">Linux VPS</span><span class="mini-pill">Cloudflare Pages + Workers</span><span class="mini-pill">Google Cloud Run</span></div></div><div class="bento-foot"><span>3 platforms · 1 FAQs</span><span>Open Matrix →</span></div></a><a class="bento-card" href="/compare/best-free-public-apis-for-b2b-ai-agents/"><div><span class="bento-badge"><span class="bento-dot"></span>2026 Benchmark</span><h3>Top Official Free Public APIs for High-Margin B2B AI Agents</h3><p>Zero-proxy, legally clean government and open scientific APIs ideal for building profitable MCP data services.</p><div class="pill-row"><span class="mini-pill">US Federal Register + openFDA</span><span class="mini-pill">SEC EDGAR EFTS API</span><span class="mini-pill">CISA KEV + OSV.dev</span><span class="mini-pill">NIH ClinicalTrials.gov v2</span></div></div><div class="bento-foot"><span>4 platforms · 1 FAQs</span><span>Open Matrix →</span></div></a><a class="bento-card" href="/compare/best-cloud-gpu-providers-for-lora-and-inference-2026/"><div><span class="bento-badge"><span class="bento-dot"></span>2026 Benchmark</span><h3>Best Cloud GPU Providers for LoRA Training &amp; AI Inference (2026)</h3><p>Verified December 2026 GPU pricing comparison across Google Colab Pro, RunPod, Modal, and AWS EC2 for Flux LoRA training and LLM inference.</p><div class="pill-row"><span class="mini-pill">Google Colab Pro / Pro+</span><span class="mini-pill">RunPod</span><span class="mini-pill">Modal</span><span class="mini-pill">AWS EC2</span></div></div><div class="bento-foot"><span>4 platforms · 3 FAQs</span><span>Open Matrix →</span></div></a>
+    </div>
+
+    <div class="section-header" id="ecosystem">
+      <div>
+        <div class="section-eyebrow">ECOSYSTEM // QINGJIAO LAB</div>
+        <h2 class="section-title">Production Privacy AI &amp; B2B MCP Kits</h2>
+      </div>
+      <span class="section-meta">Live software &amp; source kits</span>
+    </div>
+    <div class="bento-grid-4">
+      <div class="bento-card" style="--card-glow:#10b98118;"><div><span class="bento-badge"><span class="bento-dot" style="background:#10b981;"></span>Privacy AI · Flagship</span><h3>QingJiao Redact</h3><p>Redact confidential PDFs, Word, Excel &amp; contracts locally before sending to GPT, Claude or DeepSeek — then restore 100% fail-closed.</p></div><a class="bento-cta" href="https://global.qingjiaolab.com" target="_blank" rel="noopener">Try QingJiao Redact →</a></div><div class="bento-card" style="--card-glow:#6366f118;"><div><span class="bento-badge"><span class="bento-dot" style="background:#6366f1;"></span>7 Listed MCP Servers</span><h3>Zero-Proxy B2B Data Actors</h3><p>Production Apify &amp; MCP servers listed on Apify Store for SEC 8-K, CISA KEV/CVE, FDA/Federal Register, ClinicalTrials, USASpending, OSS Radar &amp; StackOverflow Fixes. Pay-per-event from $0.01.</p></div><a class="bento-cta" href="https://apify.com/laudable_saddlebag" target="_blank" rel="noopener">Explore on Apify Store →</a></div><div class="bento-card" style="--card-glow:#f59e0b18;"><div><span class="bento-badge"><span class="bento-dot" style="background:#f59e0b;"></span>Instant Download · $49</span><h3>B2B MCP Actors Starter Kit (8-Pack)</h3><p>Own the full Python source code, Dockerfiles, pytest suites &amp; zero-token health monitor for all 8 zero-proxy MCP servers (incl. USPTO Patents). Commercial Single-Team License.</p></div><a class="bento-cta" href="https://www.creem.io/payment/prod_4lMmzYbHGPLGjV5q0ViDla" target="_blank" rel="noopener">Buy 8-Pack Starter Kit ($49) →</a></div><div class="bento-card" style="--card-glow:#ec489918;"><div><span class="bento-badge"><span class="bento-dot" style="background:#ec4899;"></span>Creator Kit · $29</span><h3>Colab Flux LoRA Commercial Kit</h3><p>Turnkey Google Colab A100/L4 Flux LoRA trainer with mandatory auto-disconnect guard + $150–$500 client delivery playbook. Keep 100% of client revenue.</p></div><a class="bento-cta" href="https://www.creem.io/payment/prod_5yIlIhtuvkZscbqnASvpXU" target="_blank" rel="noopener">Get Colab LoRA Kit ($29) →</a></div>
+    </div>
+  </section>
+      <div class="ad-slot" data-slot="bottom"></div>
+      <footer class="ide-footer">
+        <div class="footer-inner">
+          <span>© 2026 QingJiao Lab · 100% browser-side developer IDE. Zero uploads, zero telemetry.</span>
+          <div class="footer-links">
+            <a href="https://time.qingjiaolab.com/" target="_blank" rel="noopener">Time</a>
+            <a href="https://calc.qingjiaolab.com/" target="_blank" rel="noopener">Calc</a>
+            <a href="https://text.qingjiaolab.com/" target="_blank" rel="noopener">Text</a>
+            <a href="https://radar.qingjiaolab.com/" target="_blank" rel="noopener">Radar</a>
+            <a href="https://tools.qingjiaolab.com/" target="_blank" rel="noopener">Tools</a>
+            <a href="https://global.qingjiaolab.com" target="_blank" rel="noopener">QingJiao Redact</a>
+            <a href="https://apify.com/laudable_saddlebag" target="_blank" rel="noopener">Apify MCP Store</a>
+          </div>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <div class="cmdk-overlay" id="cmdkOverlay" role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmdk-modal">
+      <div class="cmdk-input-row">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="cmdkInput" class="cmdk-input" type="text" placeholder="Jump to any utility, 2026 benchmark, or action..." autocomplete="off">
+        <span class="kbd">ESC</span>
+      </div>
+      <div class="cmdk-results" id="cmdkResults"></div>
+      <div class="cmdk-footer">
+        <div class="cmdk-hints">
+          <span><span class="kbd">↑↓</span> navigate</span>
+          <span><span class="kbd">↵</span> open</span>
+          <span><span class="kbd">ESC</span> close</span>
+        </div>
+        <span>QingJiao Dev IDE</span>
+      </div>
+    </div>
+  </div>
+
+  <script>window.__QINGJIAO_DEV__={"pageType": "workbench", "initialTool": "ai-api-cost-calculator", "tools": [{"slug": "ai-api-cost-calculator", "title": "AI API Token & Cost Calculator (2026 Models)", "shortTitle": "AI API Cost Calc", "description": "Compare monthly LLM API costs across Gemini 4, Claude, GPT, and Grok with prompt caching discounts.", "category": "AI & Agents", "ideGroup": "AI & Agents", "widget": "ai_cost", "affiliateKey": "digitalocean", "iconSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\"/><path d=\"M9 1v3m6-3v3M9 20v3m6-3v3M20 9h3m-3 6h3M1 9h3m-3 6h3\"/><\/svg>"}, {"slug": "mcp-config-generator", "title": "MCP Server Config JSON Generator", "shortTitle": "MCP Config Builder", "description": "Generate clean, copy-ready MCP server configuration JSON for Claude Desktop, Cursor, Hermes, and OpenClaw.", "category": "AI & Agents", "ideGroup": "AI & Agents", "widget": "mcp_config", "affiliateKey": "apify", "iconSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22v-5\"/><path d=\"M9 8V2\"/><path d=\"M15 8V2\"/><path d=\"M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z\"/><\/svg>"}, {"slug": "apify-ppe-profit-calculator", "title": "Apify Pay-Per-Event (PPE) Profit Margin Calculator", "shortTitle": "Apify PPE Profit", "description": "Calculate developer net revenue (80% split minus platform compute & proxy cost) for Apify Store Actors.", "category": "Monetization", "ideGroup": "AI & Agents", "widget": "apify_ppe", "affiliateKey": "apify", "iconSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 3v18h18\"/><rect x=\"7\" y=\"10\" width=\"3\" height=\"7\" rx=\"1\"/><rect x=\"12\" y=\"6\" width=\"3\" height=\"11\" rx=\"1\"/><rect x=\"17\" y=\"13\" width=\"3\" height=\"4\" rx=\"1\"/><\/svg>"}, {"slug": "cron-expression-builder", "title": "Cron Expression Builder & Human Explainer", "shortTitle": "Cron Schedule", "description": "Build and decode 5-field cron schedules for Linux, GitHub Actions, OpenClaw, and Hermes Agent.", "category": "DevOps", "ideGroup": "DevOps", "widget": "cron_helper", "affiliateKey": "digitalocean", "iconSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><polyline points=\"12 7 12 12 15 15\"/><\/svg>"}, {"slug": "json-schema-and-csv-converter", "title": "JSON Formatter, CSV Converter & Schema Extractor", "shortTitle": "JSON · CSV · Schema", "description": "100% browser-side JSON pretty printer, CSV exporter, and automatic JSON Schema generator for MCP tools.", "category": "Data & APIs", "ideGroup": "Data & Formats", "widget": "json_tool", "affiliateKey": "supabase", "iconSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1\"/><path d=\"M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1\"/><\/svg>"}, {"slug": "jwt-decoder-inspector", "title": "Offline JWT Decoder & Expiration Inspector", "shortTitle": "JWT Decoder", "description": "Decode JWT headers and payloads locally in your browser without sending secrets to any server.", "category": "Security", "ideGroup": "Security & Crypto", "widget": "jwt_tool", "affiliateKey": "cloudflare", "iconSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/><path d=\"m9 12 2 2 4-4\"/><\/svg>"}, {"slug": "regex-tester-and-escaper", "title": "Live Regex Tester & JSON String Escaper", "shortTitle": "Regex Tester", "description": "Test regular expressions in real time with match counts and escape strings cleanly for JSON/YAML prompts.", "category": "Developer", "ideGroup": "Data & Formats", "widget": "regex_tool", "affiliateKey": "cloudflare", "iconSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M17 3v10\"/><path d=\"m12.67 5.5 8.66 5\"/><path d=\"m12.67 10.5 8.66-5\"/><path d=\"M9 17a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2v-2z\"/><\/svg>"}, {"slug": "base64-and-sha256-workbench", "title": "Base64 Encoder/Decoder & SHA-256 Hash Tool", "shortTitle": "Base64 & SHA Hash", "description": "Fast local Base64 encoding, URL encoding, and WebCrypto SHA-256 digest calculation.", "category": "Security", "ideGroup": "Security & Crypto", "widget": "crypto_tool", "affiliateKey": "cloudflare", "iconSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/><\/svg>"}, {"slug": "llm-context-token-counter", "title": "LLM Prompt & Context Window Token Estimator", "shortTitle": "LLM Token Counter", "description": "Estimate BPE token counts, context window usage (128K/200K/1M), and RAG chunk splits locally in your browser.", "category": "AI & Agents", "ideGroup": "AI & Agents", "widget": "token_counter", "affiliateKey": "cloudflare", "iconSvg": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2L2 7l10 5 10-5-10-5z\"/><path d=\"M2 17l10 5 10-5\"/><path d=\"M2 12l10 5 10-5\"/><\/svg>"}], "comparisons": [{"slug": "best-mcp-scraping-platforms-2026", "title": "Best MCP Web Scraping & Data API Platforms in 2026 (Compared)", "description": "Side-by-side comparison of Apify MCP, Firecrawl, Bright Data, and custom FastAPI x402 endpoints for AI agents."}, {"slug": "hermes-agent-vs-openclaw-2026", "title": "Hermes Agent vs OpenClaw for 24/7 Autonomous Workflows (2026)", "description": "Honest technical breakdown of Hermes Agent and OpenClaw covering memory loops, token usage, cron monitors, and VPS footprint."}, {"slug": "best-low-cost-vps-for-ai-agents-2026", "title": "Best Low-Cost VPS & Serverless Hosting for 24/7 AI Agents (2026)", "description": "Compare $5 Linux VPS providers, Cloudflare Workers, and Cloud Run for always-on autonomous agent daemons."}, {"slug": "best-free-public-apis-for-b2b-ai-agents", "title": "Top Official Free Public APIs for High-Margin B2B AI Agents", "description": "Zero-proxy, legally clean government and open scientific APIs ideal for building profitable MCP data services."}, {"slug": "best-cloud-gpu-providers-for-lora-and-inference-2026", "title": "Best Cloud GPU Providers for LoRA Training & AI Inference (2026)", "description": "Verified December 2026 GPU pricing comparison across Google Colab Pro, RunPod, Modal, and AWS EC2 for Flux LoRA training and LLM inference."}], "affiliates": {"apify": {"name": "Apify Store & Live MCP Data Servers", "cta": "Browse 7 Live MCP Actors", "url": "https://apify.com/laudable_saddlebag", "commission": "Direct Pay-Per-Event + Partner commission"}, "cloudflare": {"name": "QingJiao Redact — Local-First AI Privacy Airlock", "cta": "Protect Confidential Docs", "url": "https://global.qingjiaolab.com", "commission": "Flagship SaaS"}, "digitalocean": {"name": "B2B AI Agent MCP Starter Kit (8-Pack Source)", "cta": "Buy 8-Pack Source Kit ($49)", "url": "https://www.creem.io/payment/prod_4lMmzYbHGPLGjV5q0ViDla", "commission": "Direct Creem Live Checkout"}, "supabase": {"name": "Colab Flux LoRA Commercial Training Kit", "cta": "Get Colab LoRA Kit ($29)", "url": "https://www.creem.io/payment/prod_5yIlIhtuvkZscbqnASvpXU", "commission": "Direct Creem Live Checkout"}}};</script>
+  <script src="/assets/ide.js" defer></script>
   <script src="/ad-config.js" defer></script>
-  <script>
-  (function(){
-    const saved = localStorage.getItem('qj_theme');
-    if (saved) document.documentElement.setAttribute('data-theme', saved);
-    window.toggleTheme = function(){
-      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-      document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('qj_theme', next);
-    };
-    const out = document.getElementById('out');
-    if (out && out.parentNode) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'copy-btn';
-      btn.textContent = 'Copy Output';
-      btn.onclick = function(){
-        navigator.clipboard.writeText(out.textContent || '').then(()=>{
-          btn.textContent = 'Copied ✓';
-          setTimeout(()=>{ btn.textContent = 'Copy Output'; }, 1400);
-        });
-      };
-      out.parentNode.insertBefore(btn, out);
-    }
-  })();
-  </script>
 </body>
 </html>
