@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Offline JWT Decoder &amp; Expiration Inspector | DevAgentTools</title>
+  <title>Offline JWT Decoder &amp; Expiration Inspector | QingJiao Dev</title>
   <meta name="description" content="Decode JWT headers and payloads locally in your browser without sending secrets to any server.">
   <link rel="canonical" href="https://dev.qingjiaolab.com/tools/jwt-decoder-inspector/">
   <link rel="stylesheet" href="/style.css">
@@ -12,19 +12,19 @@
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand" href="/"><span class="brand-mark">D</span><span>DevAgentTools</span></a>
+      <a class="brand" href="/"><span class="brand-mark">Q</span><span>QingJiao</span><span class="brand-tag">Dev</span></a>
       <nav class="nav-links">
         <a href="/#tools">Utilities</a>
-        <a href="/#guides">2026 Benchmarks</a>
-        <a href="https://radar.qingjiaolab.com/" target="_blank" rel="noopener">Live Radars</a>
-        <a href="https://tools.qingjiaolab.com/" target="_blank" rel="noopener">70+ Free Tools</a>
-        <a href="https://apify.com/laudable_saddlebag" target="_blank" rel="noopener">7 Listed MCPs</a>
-        <a class="nav-pill" href="https://global.qingjiaolab.com" target="_blank" rel="noopener">QingJiao Redact →</a>
-        <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()">☀︎/☾</button>
+        <a href="/#guides">Benchmarks</a>
+        <a href="https://radar.qingjiaolab.com/" target="_blank" rel="noopener">Radars</a>
+        <a href="https://tools.qingjiaolab.com/" target="_blank" rel="noopener">Tools</a>
+        <a href="https://apify.com/laudable_saddlebag" target="_blank" rel="noopener">MCP Store</a>
+        <a class="nav-pill" href="https://global.qingjiaolab.com" target="_blank" rel="noopener">QingJiao Redact ↗</a>
+        <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="Toggle theme">◐</button>
       </nav>
     </div>
   </header>
-  <main><div class="ad-slot" data-slot="top" style="margin:12px 0;text-align:center;"></div><span class="badge">Security</span><h1>Offline JWT Decoder &amp; Expiration Inspector</h1><p>Decode JWT headers and payloads locally in your browser without sending secrets to any server.</p>
+  <main><div class="ad-slot" data-slot="top"></div><a class="breadcrumb" href="/">← Back to QingJiao Dev</a><br><span class="badge">Security</span><h1 class="page-title">Offline JWT Decoder &amp; Expiration Inspector</h1><p class="page-desc">Decode JWT headers and payloads locally in your browser without sending secrets to any server.</p>
 <div class="tool-box">
   <label>Paste JWT (stays 100% in your browser):<textarea id="jwt" rows="3">eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkRldkFnZW50IiwiZXhwIjoxODkzNDU2MDAwfQ.signature</textarea></label>
   <button onclick="decJwt()">Decode Locally</button>
@@ -46,23 +46,25 @@ decJwt();
 <section class="cta-box">
   <div>
     <strong>Recommended Infrastructure: QingJiao Redact — Local-First AI Privacy Airlock</strong>
-    <p style="margin:4px 0 0;color:#cbd5e1;font-size:14px;">Built for production AI workflows and automated data pipelines.</p>
+    <p style="margin:4px 0 0;color:var(--muted);font-size:13.5px;">Built for production AI workflows and automated data pipelines.</p>
   </div>
   <a class="cta-btn" href="https://global.qingjiaolab.com" rel="sponsored noopener noreferrer" target="_blank">Protect Confidential Docs →</a>
-</section><div class="ad-slot" data-slot="bottom" style="margin:24px 0 8px;text-align:center;"></div></main>
+</section><div class="ad-slot" data-slot="bottom"></div></main>
   <footer>
-    <span><strong>DevAgentTools</strong> · 100% browser-side utilities by QingJiao Lab. Zero uploads, zero telemetry.</span>
-    <span><a href="https://radar.qingjiaolab.com/" target="_blank" rel="noopener">Live Radars</a> · <a href="https://tools.qingjiaolab.com/" target="_blank" rel="noopener">70+ Omni-Tools</a> · <a href="https://global.qingjiaolab.com" target="_blank" rel="noopener">QingJiao Redact</a> · <a href="https://apify.com/laudable_saddlebag" target="_blank" rel="noopener">Apify MCP Store</a></span>
+    <div class="foot-inner">
+      <span>© 2026 QingJiao Lab · 100% browser-side developer utilities. Zero uploads, zero telemetry.</span>
+      <span><a href="https://radar.qingjiaolab.com/" target="_blank" rel="noopener">QingJiao Radar</a> · <a href="https://tools.qingjiaolab.com/" target="_blank" rel="noopener">QingJiao Tools</a> · <a href="https://global.qingjiaolab.com" target="_blank" rel="noopener">QingJiao Redact</a> · <a href="https://apify.com/laudable_saddlebag" target="_blank" rel="noopener">Apify MCP Store</a></span>
+    </div>
   </footer>
   <script src="/ad-config.js" defer></script>
   <script>
   (function(){
-    const saved = localStorage.getItem('dat_theme');
+    const saved = localStorage.getItem('qj_theme');
     if (saved) document.documentElement.setAttribute('data-theme', saved);
     window.toggleTheme = function(){
-      const next = document.documentElement.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', next);
-      localStorage.setItem('dat_theme', next);
+      localStorage.setItem('qj_theme', next);
     };
     const out = document.getElementById('out');
     if (out && out.parentNode) {
